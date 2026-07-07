@@ -105,8 +105,6 @@ async function createTransaction(req, res) {
 
     let transaction;
     try {
-
-
         /**
          * 5. Create transaction (PENDING)
          */

@@ -15,10 +15,20 @@
     "bcryptjs": "^3.0.3",
     "cookie-parser": "^1.4.7",
     "cookieparser": "^0.1.0",
-    "dotenv": "^17.2.3",
+    "dotenv": "^17.4.2",
     "express": "^5.2.1",
+    "init": "^0.1.2",
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.1.5",
     "nodemailer": "^7.0.12"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ankurdotio/backend-ledger.git"
+  },
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/ankurdotio/backend-ledger/issues"
+  },
+  "homepage": "https://github.com/ankurdotio/backend-ledger#readme"
 }
