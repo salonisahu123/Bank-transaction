@@ -26,29 +26,32 @@ const userSchema = new mongoose.Schema({
         default: false,
         immutable: true,
         select: false
+    },
+    transactionPin: {
+        type: String,
+        select: false
     }
 }, {
     timestamps: true
 })
 
 userSchema.pre("save", async function () {
-    if (!this.isModified("password")) {
-        return
+    if (this.isModified("password")) {
+        this.password = await bcrypt.hash(this.password, 10)
     }
 
-    const hash = await bcrypt.hash(this.password, 10)
-    this.password = hash
-
-    return
-
+    if (this.isModified("transactionPin") && this.transactionPin) {
+        this.transactionPin = await bcrypt.hash(this.transactionPin, 10)
+    }
 })
 
 userSchema.methods.comparePassword = async function (password) {
-
-    console.log(password, this.password)
-
     return await bcrypt.compare(password, this.password)
+}
 
+userSchema.methods.compareTransactionPin = async function (pin) {
+    if (!this.transactionPin) return false
+    return await bcrypt.compare(String(pin), this.transactionPin)
 }
 
 

@@ -5,6 +5,12 @@
     const transactionRoutes = Router();
 
     /**
+     * - GET /api/transactions/
+     * - Get transactions for the logged-in user's accounts
+     */
+    transactionRoutes.get("/", authMiddleware.authMiddleware, transactionController.getUserTransactions)
+
+    /**
      * - POST /api/transactions/
      * - Create a new transaction
      */
@@ -17,5 +23,11 @@
      * - Create initial funds transaction from system user
      */
     transactionRoutes.post("/system/initial-funds", authMiddleware.authSystemUserMiddleware, transactionController.createInitialFundsTransaction)
+
+    /**
+     * - POST /api/transactions/:transactionId/reverse
+     * - Reverse/refund a completed transaction
+     */
+    transactionRoutes.post("/:transactionId/reverse", authMiddleware.authMiddleware, transactionController.reverseTransaction)
 
     module.exports = transactionRoutes;

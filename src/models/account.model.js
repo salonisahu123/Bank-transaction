@@ -1,11 +1,22 @@
 const mongoose = require("mongoose")
+const crypto = require("crypto")
 const ledgerModel = require("./ledger.model")
+
+function generateAccountNumber() {
+    return `LB${crypto.randomInt(10000000, 99999999)}`
+}
 
 const accountSchema = new mongoose.Schema({
     user: {
         type: mongoose.Schema.Types.ObjectId,
         ref: "user",
         required: [ true, "Account must be associated with a user" ],
+        index: true
+    },
+    accountNumber: {
+        type: String,
+        unique: true,
+        sparse: true,
         index: true
     },
     status: {
@@ -26,6 +37,12 @@ const accountSchema = new mongoose.Schema({
 })
 
 accountSchema.index({ user: 1, status: 1 })
+
+accountSchema.pre("validate", function () {
+    if (!this.accountNumber) {
+        this.accountNumber = generateAccountNumber()
+    }
+})
 
 accountSchema.methods.getBalance = async function () {
 
